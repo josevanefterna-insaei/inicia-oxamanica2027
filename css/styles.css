@@ -346,8 +346,8 @@ button{font:inherit}
 .lugar__fotos{position:absolute;left:0;top:-110px;bottom:-110px;width:var(--foto-w);z-index:4;pointer-events:none;overflow:hidden;
   -webkit-mask:url('../assets/svg/mascara-lugar.svg') no-repeat 0 0/100% 100%;mask:url('../assets/svg/mascara-lugar.svg') no-repeat 0 0/100% 100%}
 .lugar__fotos img{position:absolute;left:0;width:100%;object-fit:cover}
-.lugar__foto-agua{top:0;height:54%;object-position:50% 38%;-webkit-mask-image:linear-gradient(180deg,#000 76%,transparent);mask-image:linear-gradient(180deg,#000 76%,transparent)}
-.lugar__foto-noite{bottom:0;height:54%;object-position:40% 55%;transform:scale(1.25);transform-origin:36% 55%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%);mask-image:linear-gradient(180deg,transparent,#000 30%)}
+.lugar__foto-agua{top:0;height:58%;z-index:2;object-position:50% 34%;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
+.lugar__foto-noite{bottom:0;height:56%;z-index:1;object-position:40% 55%;transform:scale(1.25);transform-origin:36% 55%}
 .lugar__conteudo{position:relative;z-index:1;margin-left:calc(var(--foto-w) + clamp(8px,1.5vw,28px));padding-right:var(--c-left)}
 .lugar__grade{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
 .lugar .titulo{font-size:clamp(1.7rem,1.1rem + 1.6vw,2.5rem);margin-bottom:.5em}
@@ -380,7 +380,9 @@ button{font:inherit}
 }
 @media (max-width:767px){
   .lugar{padding-top:18px}
-  .lugar__fotos{position:relative;top:auto;bottom:auto;left:auto;width:100%;height:clamp(380px,108vw,540px);margin:-70px 0 -34px;-webkit-mask-size:122% 100%;mask-size:122% 100%}
+  .lugar__fotos{position:relative;top:auto;bottom:auto;left:auto;width:100%;height:clamp(400px,118vw,560px);margin:-70px 0 0;-webkit-mask-size:122% 100%;mask-size:122% 100%}
+  .lugar__foto-agua{object-position:50% 28%}
+  .lugar__foto-noite{transform:scale(1.5);transform-origin:38% 72%;object-position:40% 60%}
   .lugar__conteudo{margin-left:0;padding-inline:var(--gutter)}
   .cartao-info,.cartao-info:first-child{grid-template-columns:96px minmax(0,1fr);gap:14px}
   .cartao-info__img--icone{height:96px}
