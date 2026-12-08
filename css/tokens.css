@@ -1,0 +1,99 @@
+/* ==========================================================================
+   PORTAL DA INICIAÇÃO XAMÂNICA 2027 — DESIGN TOKENS
+   Extraídos do modelo visual aprovado (WhatsApp Image 2026-12-07).
+   Toda a página consome estas variáveis; para mudar a identidade, altere aqui.
+   ========================================================================== */
+
+:root {
+  /* ---------- Cor: pergaminho (seções claras) ---------- */
+  --pergaminho-50:  #FAEBD3;
+  --pergaminho-100: #F6E1BE;   /* cartões de preço */
+  --pergaminho-200: #ECD3AB;   /* base — igual às bordas rasgadas */
+  --pergaminho-300: #D9B98A;   /* sombra / borda de cartão */
+  --pergaminho-400: #C39C69;
+
+  /* ---------- Cor: floresta (seções escuras) ---------- */
+  --floresta-950: #050E08;
+  --floresta-900: #0A170E;     /* fundo principal escuro */
+  --floresta-800: #102215;
+  --floresta-700: #173020;
+  --floresta-600: #24432C;
+
+  /* ---------- Cor: brasa (seção de investimento) ---------- */
+  --brasa-900: #3A1B0C;
+  --brasa-800: #5A2A10;
+  --brasa-700: #7B3B12;
+  --brasa-600: #904B15;
+
+  /* ---------- Cor: tinta / vinho (texto sobre pergaminho) ---------- */
+  --tinta-900: #271A0E;        /* corpo sobre pergaminho */
+  --vinho-800: #4B1E12;        /* títulos sobre pergaminho */
+  --vinho-700: #5D2410;
+
+  /* ---------- Cor: ouro e marfim (texto sobre escuro) ---------- */
+  --marfim:    #FAF3E3;        /* corpo e títulos sobre escuro */
+  --creme:     #F1E3C6;
+  --ouro-200:  #F6E2B8;        /* topo do degradê do título */
+  --ouro-300:  #F4D08E;
+  --ouro-400:  #F4C57D;        /* itálicos, destaques */
+  --ouro-500:  #E3B26A;
+  --ouro-600:  #C9954A;        /* filetes e bordas */
+
+  /* ---------- Cor: cobre (botões e ícones) ---------- */
+  --cobre-300: #E8A25B;
+  --cobre-400: #D9843A;
+  --cobre-500: #AE561A;        /* topo do botão (contraste 4,5:1 com marfim) */
+  --cobre-700: #7E3B0E;        /* base do botão */
+  --cobre-900: #6B3112;
+
+  --whatsapp:  #7BD389;
+
+  /* ---------- Degradês nomeados ---------- */
+  --grad-ouro:   linear-gradient(180deg, #F8E8C4 0%, #EBC98A 55%, #D9AA63 100%);
+  --grad-botao:  linear-gradient(180deg, #B65D1C 0%, #A04E16 52%, #7E3B0E 100%);
+  --grad-botao-hover: linear-gradient(180deg, #A24F15 0%, #8B410F 52%, #6A300A 100%);
+  --grad-brasa:  linear-gradient(135deg, #3E1E0E 0%, #6E3410 48%, #8A4616 78%, #4A230F 100%);
+
+  /* ---------- Tipografia ---------- */
+  --fonte-titulo: 'Cormorant Garamond', 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+  --fonte-corpo:  'Source Sans 3', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --t-hero:    clamp(2.5rem, 1.3rem + 4.2vw, 4.4rem);   /* título do hero */
+  --t-h2:      clamp(1.9rem, 1.3rem + 2.4vw, 3rem);     /* título de seção */
+  --t-h3:      clamp(1.35rem, 1.1rem + 0.9vw, 1.7rem);  /* título de cartão */
+  --t-sub:     clamp(1.15rem, 1rem + 0.6vw, 1.5rem);    /* subtítulos serifados */
+  --t-corpo:   clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --t-pequeno: 0.9375rem;
+  --t-micro:   0.8125rem;
+
+  --lh-titulo: 1.08;
+  --lh-corpo:  1.62;
+
+  /* ---------- Espaçamento (escala de 4) ---------- */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
+  --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px;
+  --secao-y: clamp(56px, 7vw, 104px);
+
+  /* ---------- Forma ---------- */
+  --raio-botao: 10px;
+  --raio-cartao: 16px;
+  --raio-grande: 22px;
+
+  /* ---------- Sombra ---------- */
+  --sombra-cartao: 0 14px 34px rgba(24, 10, 2, .38), 0 2px 6px rgba(24, 10, 2, .25);
+  --sombra-botao:  0 8px 18px rgba(20, 8, 0, .45), inset 0 1px 0 rgba(255, 226, 170, .35);
+  --sombra-suave:  0 6px 18px rgba(60, 30, 8, .18);
+
+  /* ---------- Layout ---------- */
+  --container: 1240px;
+  --gutter: clamp(20px, 5vw, 48px);
+  --altura-botao: 52px;        /* mínimo 48px no celular */
+
+  /* ---------- Foco (acessibilidade) ---------- */
+  --foco: 3px solid #F4C57D;
+  --foco-claro: 3px solid #8B410F;
+
+  /* ---------- Texturas ---------- */
+  --tx-pergaminho: url('../assets/img/pergaminho.webp');
+  --tx-floresta:   url('../assets/img/floresta-textura.webp');
+}
