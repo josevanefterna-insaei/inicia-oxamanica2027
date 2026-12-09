@@ -21,7 +21,7 @@ window.PORTAL_CONFIG = {
   // Rastreamento (preencher na etapa final). Os eventos já são enviados ao dataLayer.
   rastreamento: {
     metaPixelId: '1307210627782435',
-    ga4Id: 'G-ZFESMZ4C6H',
+    ga4Id: 'G-ERR1Z7V8Y6',
     gtmId: ''            // opcional: só preencher se existir um contêiner GTM-XXXXXXX
   },
   // URL da política de privacidade e e-mail/contato de privacidade
