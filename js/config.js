@@ -4,12 +4,13 @@
    ========================================================================== */
 window.PORTAL_CONFIG = {
   links: {
-    pixAvista: '',   // checkout do Pix à vista (R$ 3.325,00)
-    cartao: ''       // checkout Mercado Pago (cartão, com juros ao comprador)
+    pixAvista: 'https://6b1885d1b33e6f4c49387a48--iniciacao-xamanica-2027-inscricao.netlify.app/?modalidade=pix-a-vista',        // inscrição Pix à vista (R$ 3.325,00)
+    pixParcelado: 'https://6b1885d1b33e6f4c49387a48--iniciacao-xamanica-2027-inscricao.netlify.app/?modalidade=pix-parcelado',  // inscrição Pix parcelado
+    cartao: 'https://6b1885d1b33e6f4c49387a48--iniciacao-xamanica-2027-inscricao.netlify.app/?modalidade=cartao'                // inscrição cartão
   },
 
   // WhatsApp Business oficial das Terras de Anahí, só dígitos com DDI: ex. '5531900000000'
-  whatsappNumero: '',
+  whatsappNumero: '553171252848',
   mensagemPixParcelado: 'Olá! Quero informações para fazer minha inscrição na Iniciação Xamânica 2027 pelo Pix parcelado, com contrato.',
   mensagemGeral: 'Olá! Quero informações sobre a Iniciação Xamânica 2027.',
 

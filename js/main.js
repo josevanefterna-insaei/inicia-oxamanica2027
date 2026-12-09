@@ -40,6 +40,7 @@
   }
   var destinos = {
     pixAvista: CFG.links && CFG.links.pixAvista,
+    pixParcelado: CFG.links && CFG.links.pixParcelado,
     cartao: CFG.links && CFG.links.cartao,
     whatsappPixParcelado: wa(CFG.mensagemPixParcelado || ''),
     whatsappGeral: wa(CFG.mensagemGeral || '')
