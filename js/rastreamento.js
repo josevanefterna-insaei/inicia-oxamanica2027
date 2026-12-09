@@ -39,6 +39,37 @@
     document.head.appendChild(s);
   }
 
+  /* ---------- Identificadores para ligar o anúncio à matrícula ----------
+   * Só existem depois do aceite. São repassados à página de inscrição (outro domínio),
+   * onde os cookies _fbp/_fbc não chegam sozinhos. Nada pessoal: valores aleatórios. */
+  function lerCookie(nome) {
+    var m = document.cookie.match(new RegExp('(?:^|; )' + nome + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+  function idVisitante() {
+    var k = 'portal_eid', v = '';
+    try { v = localStorage.getItem(k) || ''; } catch (e) {}
+    if (!v) {
+      v = novoId().replace(/-/g, '');
+      try { localStorage.setItem(k, v); } catch (e) {}
+    }
+    return v;
+  }
+  function identificadores() {
+    if (!carregado) return {};
+    var o = { eid: idVisitante() };
+    var fbp = lerCookie('_fbp'), fbc = lerCookie('_fbc');
+    if (!fbc) {
+      try {
+        var cl = new URLSearchParams(location.search).get('fbclid') || sessionStorage.getItem('fbclid');
+        if (cl) fbc = 'fb.1.' + Date.now() + '.' + cl;
+      } catch (e) {}
+    }
+    if (fbp) o.fbp = fbp;
+    if (fbc) o.fbc = fbc;
+    return o;
+  }
+
   function carregarMeta() {
     if (!ID_META || window.fbq) return;
     /* Código-base padrão do Pixel, sem <script> inline (compatível com CSP). */
@@ -50,7 +81,7 @@
       t = b.createElement(e); t.async = true; t.src = v;
       s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
     })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-    window.fbq('init', ID_META);
+    window.fbq('init', ID_META, { external_id: idVisitante() });
     window.fbq('track', 'PageView', {}, { eventID: novoId() });
   }
 
@@ -76,7 +107,7 @@
   }
 
   /* ---------- Funil: nomes internos → Meta Pixel e GA4 ----------
-   * Meta  : PageView · ViewContent (oferta vista) · CliqueInscricao (personalizado) · Contact
+   * Meta  : PageView · ViewContent (oferta vista) · InitiateCheckout (clique no botão de inscrição) · Contact
    * GA4   : page_view · view_item · click_inscricao · click_whatsapp
    * Purchase / purchase NÃO são enviados daqui (ver aviso no topo).
    */
@@ -99,13 +130,14 @@
     var id = dados.event_id;
     var fbq = window.fbq, mod = MODALIDADE[nome];
     if (nome === 'oferta_visualizada') {
-      if (fbq && ID_META) fbq('track', 'ViewContent', { content_name: NOME_OFERTA, content_category: 'Oferta', content_ids: ['iniciacao-xamanica-2027'], content_type: 'product' }, { eventID: id });
+      if (fbq && ID_META) fbq('track', 'ViewContent', { content_ids: ['iniciacao-2027'], content_type: 'product' }, { eventID: id });
       if (ID_GA4) gtag('event', 'view_item', { items: [{ item_id: 'iniciacao-xamanica-2027', item_name: NOME_OFERTA }] });
     } else if (mod) {
-      if (fbq && ID_META) fbq('trackCustom', 'CliqueInscricao', { modalidade: mod, content_name: NOME_OFERTA }, { eventID: id });
+      /* Evento padrão (a Meta bloqueou o evento personalizado "CliqueInscricao"). É intenção, não compra. */
+      if (fbq && ID_META) fbq('track', 'InitiateCheckout', { content_ids: ['iniciacao-2027'], content_type: 'product', content_category: mod }, { eventID: id });
       if (ID_GA4) gtag('event', 'click_inscricao', { modalidade: mod, event_id: id });
     } else if (nome === 'click_whatsapp_hero') {
-      if (fbq && ID_META) fbq('track', 'Contact', { content_name: NOME_OFERTA }, { eventID: id });
+      if (fbq && ID_META) fbq('track', 'Contact', {}, { eventID: id });
       if (ID_GA4) gtag('event', 'click_whatsapp', { local: 'hero', event_id: id });
     } else if (ID_GA4) {
       /* demais eventos (cta_investimento, video_play, faq_abrir…): só GA4 */
@@ -154,7 +186,7 @@
     });
   }
 
-  window.PortalRastreio = { enviar: enviar, carregar: carregar };
+  window.PortalRastreio = { enviar: enviar, carregar: carregar, identificadores: identificadores };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciarFaixa);
   else iniciarFaixa();

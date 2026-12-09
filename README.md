@@ -52,7 +52,7 @@ Também ao publicar: ajustar `canonical`, `og:url` e `og:image` em `index.html` 
 ## Rastreamento, privacidade e segurança (dez/2026)
 
 - `js/rastreamento.js`: Meta Pixel + GA4 carregados **somente após o aceite** do aviso de cookies (LGPD). IDs em `js/config.js`.
-- Eventos: `PageView`, `ViewContent`/`view_item` (oferta vista), `CliqueInscricao`/`click_inscricao` (por modalidade), `Contact`/`click_whatsapp`. **Nenhuma venda (Purchase) é enviada por esta página**; ela deve vir da confirmação do pagamento, via API de Conversões.
-- `utm_*`, `fbclid` e `gclid` são repassados aos 3 links de inscrição (nunca ao WhatsApp), preservando `?modalidade=`.
+- Eventos Meta (todos padrão; a Meta bloqueou o personalizado `CliqueInscricao`): `PageView`, `ViewContent` (oferta vista), `InitiateCheckout` (clique no botão de inscrição, com a modalidade em `content_category`), `Contact` (WhatsApp). GA4: `page_view`, `view_item`, `click_inscricao`, `click_whatsapp`, `cta_investimento`, `video_play`, `faq_abrir`. **Nenhuma venda (Purchase) é enviada por esta página**; ela deve vir da confirmação do pagamento, via API de Conversões.
+- `utm_*`, `fbclid` e `gclid` são repassados aos 3 links de inscrição (nunca ao WhatsApp), preservando `?modalidade=`. Após o aceite de cookies, também seguem `fbp`, `fbc` e `eid` (id aleatório do visitante, enviado ao Pixel como `external_id`), porque os cookies não passam de um subdomínio `.netlify.app` para outro. A página de inscrição precisa ler esses parâmetros.
 - Cabeçalhos de segurança e CSP em `netlify.toml`; arquivos internos (`*.md`, `netlify.toml`) respondem 404 no site.
 - Guias: `COMO-EDITAR.md` (edição da equipe) e `DOMINIO.md` (subdomínio próprio).

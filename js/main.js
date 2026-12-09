@@ -29,6 +29,9 @@
     try {
       var u = new URL(url);
       Object.keys(repasse).forEach(function (k) { if (!u.searchParams.has(k)) u.searchParams.set(k, repasse[k]); });
+      /* fbp/fbc/eid: só existem depois do aceite de cookies (ver rastreamento.js) */
+      var ids = (window.PortalRastreio && window.PortalRastreio.identificadores) ? window.PortalRastreio.identificadores() : {};
+      Object.keys(ids).forEach(function (k) { if (!u.searchParams.has(k)) u.searchParams.set(k, ids[k]); });
       return u.toString();
     } catch (e) { return url; }
   }
