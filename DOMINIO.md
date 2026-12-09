@@ -1,5 +1,7 @@
 # Domínio próprio: usar um subdomínio de `xamaayala.com.br`
 
+> **Opcional e apenas como referência.** O domínio é da Ayala; quem administra a página não tem acesso a ele. Nada deste guia foi aplicado nem será aplicado sem a decisão e a participação dela. A página funciona normalmente no endereço `.netlify.app`.
+
 **Recomendação:** usar um **subdomínio** (ex.: `iniciacao.xamaayala.com.br`) em vez do domínio principal. Assim o site atual de `xamaayala.com.br` continua intacto; só se acrescenta um apontamento. Não é preciso refazer a página nem migrar de hospedagem: continua no Netlify, com certificado de segurança (HTTPS) automático.
 
 Sugestão de nomes: `iniciacao.xamaayala.com.br` (página de vendas) e `inscricao.xamaayala.com.br` (página de inscrição/pagamento). Manter as duas no mesmo domínio-raiz dá mais confiança a quem compra e facilita a medição de ponta a ponta.
