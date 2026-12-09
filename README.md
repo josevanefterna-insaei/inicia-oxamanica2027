@@ -47,3 +47,12 @@ Também ao publicar: ajustar `canonical`, `og:url` e `og:image` em `index.html` 
 - Política de cancelamento / Termo de Matrícula.
 - Texto de segurança da imersão nas águas (não existe texto aprovado; nada foi inventado).
 - Grafia: o briefing traz "Mulher Búfalo Branco"; a página usa "Mulher Búfalo Branca" (forma da tradição Lakota). Confirmar.
+
+
+## Rastreamento, privacidade e segurança (dez/2026)
+
+- `js/rastreamento.js`: Meta Pixel + GA4 carregados **somente após o aceite** do aviso de cookies (LGPD). IDs em `js/config.js`.
+- Eventos: `PageView`, `ViewContent`/`view_item` (oferta vista), `CliqueInscricao`/`click_inscricao` (por modalidade), `Contact`/`click_whatsapp`. **Nenhuma venda (Purchase) é enviada por esta página**; ela deve vir da confirmação do pagamento, via API de Conversões.
+- `utm_*`, `fbclid` e `gclid` são repassados aos 3 links de inscrição (nunca ao WhatsApp), preservando `?modalidade=`.
+- Cabeçalhos de segurança e CSP em `netlify.toml`; arquivos internos (`*.md`, `netlify.toml`) respondem 404 no site.
+- Guias: `COMO-EDITAR.md` (edição da equipe) e `DOMINIO.md` (subdomínio próprio).

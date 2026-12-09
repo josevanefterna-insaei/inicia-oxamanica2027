@@ -19,5 +19,11 @@ window.PORTAL_CONFIG = {
   ocultarBotoesSemLink: false,
 
   // Rastreamento (preencher na etapa final). Os eventos já são enviados ao dataLayer.
-  rastreamento: { gtmId: '', ga4Id: '', metaPixelId: '' }
+  rastreamento: {
+    metaPixelId: '1307210627782435',
+    ga4Id: 'G-ZFESMZ4C6H',
+    gtmId: ''            // opcional: só preencher se existir um contêiner GTM-XXXXXXX
+  },
+  // URL da política de privacidade e e-mail/contato de privacidade
+  politicaPrivacidade: 'politica-de-privacidade.html'
 };

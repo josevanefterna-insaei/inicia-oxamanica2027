@@ -6,22 +6,39 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduzir = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- UTMs (apenas parâmetros de campanha; nada pessoal) ---------- */
-  var utm = {};
+  /* ---------- Parâmetros de campanha (UTMs + identificadores de clique) ----------
+   * Guardados na sessão para sobreviverem à rolagem/recarga e repassados aos
+   * 3 botões de inscrição (nunca ao WhatsApp). Nada pessoal é coletado aqui. */
+  var CHAVES_UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  var CHAVES_REPASSE = CHAVES_UTM.concat(['fbclid', 'gclid']);
+  var utm = {}, repasse = {};
   try {
     var qs = new URLSearchParams(location.search);
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
-      var v = qs.get(k);
-      if (v) { utm[k] = v.slice(0, 120); sessionStorage.setItem(k, utm[k]); }
-      else { var s = sessionStorage.getItem(k); if (s) utm[k] = s; }
+    CHAVES_REPASSE.forEach(function (k) {
+      var v = qs.get(k), guardado = null;
+      try { guardado = sessionStorage.getItem(k); } catch (e) {}
+      if (v) { v = v.slice(0, 200); try { sessionStorage.setItem(k, v); } catch (e) {} }
+      else if (guardado) v = guardado;
+      if (v) { repasse[k] = v; if (CHAVES_UTM.indexOf(k) > -1) utm[k] = v.slice(0, 120); }
     });
   } catch (e) {}
+
+  /* Acrescenta os parâmetros de campanha à URL de destino, sem sobrescrever os que já existem
+     (ex.: ?modalidade=pix-a-vista é preservado). */
+  function comParametros(url) {
+    try {
+      var u = new URL(url);
+      Object.keys(repasse).forEach(function (k) { if (!u.searchParams.has(k)) u.searchParams.set(k, repasse[k]); });
+      return u.toString();
+    } catch (e) { return url; }
+  }
 
   window.dataLayer = window.dataLayer || [];
   function evento(nome, extra) {
     var d = { event: nome };
     Object.keys(utm).forEach(function (k) { d[k] = utm[k]; });
     if (extra) Object.keys(extra).forEach(function (k) { d[k] = extra[k]; });
+    if (window.PortalRastreio) window.PortalRastreio.enviar(nome, d); // só envia se houver consentimento
     window.dataLayer.push(d);
   }
 
@@ -49,8 +66,12 @@
     var url = destinos[el.getAttribute('data-link')];
     var nomeEvento = el.getAttribute('data-evento');
     if (url) {
-      el.href = url; el.target = '_blank'; el.rel = 'noopener noreferrer';
-      el.addEventListener('click', function () { evento(nomeEvento); });
+      var repassar = el.getAttribute('data-link').indexOf('whatsapp') !== 0; // UTMs só vão aos links de inscrição
+      el.href = repassar ? comParametros(url) : url; el.target = '_blank'; el.rel = 'noopener noreferrer';
+      el.addEventListener('click', function () {
+        if (repassar) el.href = comParametros(url); // reforço: garante os parâmetros no momento do clique
+        evento(nomeEvento);
+      });
     } else if (CFG.ocultarBotoesSemLink) {
       el.hidden = true;
     } else {
@@ -58,6 +79,16 @@
       el.addEventListener('click', function (e) { e.preventDefault(); mostrarAviso('Prévia: este link ainda será configurado.'); });
     }
   });
+
+  /* ---------- Oferta vista (seção de investimento entrou na tela) ---------- */
+  (function () {
+    var alvo = $('#investimento');
+    if (!alvo || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); evento('oferta_visualizada'); }
+    }, { threshold: 0.15 });
+    io.observe(alvo);
+  })();
 
   /* ---------- CTAs de rolagem → #investimento ---------- */
   $$('[data-cta]').forEach(function (a) {

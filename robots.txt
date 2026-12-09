@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://iniciacaoxamanica2027.netlify.app/sitemap.xml

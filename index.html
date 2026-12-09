@@ -7,9 +7,14 @@
 <meta name="claude:search" content="Landing page de vendas para um retiro iniciático de xamanismo de três dias em março de 2027 na Serra do Cipó. Mostra o programa, os grandes portais da experiência, a condutora, depoimentos em vídeo, o local, as formas de investimento e perguntas frequentes. Visual escuro de floresta com seções em pergaminho e botões cobre.">
 <meta name="description" content="Retiro iniciático presencial de três dias, de 26 a 28 de março de 2027, no Portal das Águas, Serra do Cipó (MG). Sob as asas do Mestre Pena Branca: o despertar da Águia Interior, com a Xamã Ayala.">
 <meta name="theme-color" content="#0A170E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://iniciacaoxamanica2027.netlify.app/">
 <meta property="og:url" content="https://iniciacaoxamanica2027.netlify.app/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Terras de Anahí">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Iniciação Xamânica 2027 | O Xamã que Você É">
 <meta property="og:description" content="26 a 28 de março de 2027 · Portal das Águas, Serra do Cipó, Minas Gerais. Retiro iniciático presencial de três dias com a Xamã Ayala.">
@@ -17,6 +22,11 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="631">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Iniciação Xamânica 2027 | O Xamã que Você É">
+<meta name="twitter:description" content="26 a 28 de março de 2027 · Portal das Águas, Serra do Cipó (MG). Retiro iniciático presencial de três dias com Ayala das Terras de Anahí.">
+<meta name="twitter:image" content="https://iniciacaoxamanica2027.netlify.app/assets/img/og-iniciacao.jpg">
+<meta name="twitter:image:alt" content="Iniciação Xamânica 2027 — Terras de Anahí">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="preload" href="assets/fonts/cormorant-garamond-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css">
@@ -456,7 +466,7 @@
         <p class="preco__valor preco__valor--menor">até 5 pagamentos de R$&nbsp;700,00</p>
         <p class="preco__nota">Para inscrições iniciadas a partir de 11 de dezembro de 2026. Nas inscrições posteriores, as parcelas serão ajustadas para que a quitação aconteça antes da Iniciação.</p>
         <p class="preco__nota">O parcelamento será combinado diretamente com as Terras de Anahí, mediante formalização de contrato.</p>
-        <a class="btn btn--primario btn--bloco" href="#" id="btn-pix-parcelado" data-link="pixParcelado" data-evento="click_pix_parcelado_whatsapp">Conversar sobre o Pix parcelado <svg class="ico btn__seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <a class="btn btn--primario btn--bloco" href="#" id="btn-pix-parcelado" data-link="pixParcelado" data-evento="click_pix_parcelado">Realizar inscrição no Pix parcelado <svg class="ico btn__seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </li>
       <li class="preco">
         <h3 class="preco__nome">Cartão de crédito | até 12 vezes, com juros</h3>
@@ -554,6 +564,7 @@
   <div class="container">
     <p>Terras de Anahí • Templo de Nuraya</p>
     <p class="rodape__legal">© 2026 Terras de Anahí. Todos os direitos reservados.</p>
+    <p class="rodape__links"><a href="politica-de-privacidade.html">Política de privacidade</a> <span aria-hidden="true">·</span> <a href="#" data-abrir-consent>Preferências de cookies</a></p>
   </div>
 </footer>
 
@@ -561,9 +572,17 @@
 <div class="barra-fixa" id="barra-fixa" hidden>
   <a class="btn btn--primario" href="#investimento" data-cta="barra-fixa">Ver inscrição <svg class="ico btn__seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
 </div>
+<div class="consent" id="consent" role="region" aria-label="Aviso de cookies" hidden>
+  <p class="consent__texto">Usamos cookies de medição (Google Analytics e Meta) para entender como a página é visitada e melhorar nossa comunicação. Só são ativados se você aceitar. <a href="politica-de-privacidade.html">Política de privacidade</a></p>
+  <div class="consent__acoes">
+    <button type="button" class="btn consent__btn consent__btn--recusar" data-consent="recusar">Recusar</button>
+    <button type="button" class="btn btn--primario consent__btn" data-consent="aceitar">Aceitar</button>
+  </div>
+</div>
 <div class="aviso" id="aviso" role="status" aria-live="polite" hidden></div>
 
 <script src="js/config.js"></script>
+<script src="js/rastreamento.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>

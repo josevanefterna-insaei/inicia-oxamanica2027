@@ -387,3 +387,26 @@ button{font:inherit}
   .cartao-info,.cartao-info:first-child{grid-template-columns:96px minmax(0,1fr);gap:14px}
   .cartao-info__img--icone{height:96px}
 }
+
+/* ---------- Aviso de cookies (consentimento) ---------- */
+.rodape__links{margin-top:10px;font-size:.85rem}
+.rodape__links a{color:var(--ouro-400);text-decoration:underline;text-underline-offset:3px}
+.consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;display:flex;flex-direction:column;gap:12px;max-width:760px;margin:0 auto;padding:16px 18px calc(16px + env(safe-area-inset-bottom));border-radius:14px;background:rgba(10,23,14,.97);border:1px solid rgba(227,178,106,.5);box-shadow:0 12px 36px rgba(0,0,0,.55);color:var(--marfim);font-size:.95rem;line-height:1.5}
+.consent[hidden]{display:none}
+.consent__texto{margin:0}
+.consent__texto a{color:var(--ouro-400);text-decoration:underline;text-underline-offset:3px}
+.consent__acoes{display:flex;gap:10px}
+.consent__btn{flex:1;min-height:46px;padding:.55em 1.2em;font-size:.95rem}
+.consent__btn--recusar{background:transparent;color:var(--marfim);border-color:rgba(244,208,142,.45)}
+.consent__btn--recusar:hover{background:rgba(255,255,255,.06)}
+@media (min-width:768px){.consent{flex-direction:row;align-items:center;left:20px;right:20px;bottom:20px;max-width:900px}.consent__acoes{flex:none}.consent__btn{flex:none;min-width:130px}}
+
+/* ---------- Página legal (política de privacidade) ---------- */
+.pagina-legal{background:var(--floresta-950);color:var(--marfim)}
+.legal{max-width:760px;padding:40px 20px 96px;font-size:1.05rem;line-height:1.7}
+.legal h1{font-family:var(--fonte-titulo);font-size:clamp(2rem,6vw,2.8rem);line-height:1.15;margin:.4em 0 .2em;color:var(--ouro-400)}
+.legal h2{font-family:var(--fonte-titulo);font-size:1.45rem;margin:1.8em 0 .4em;color:var(--ouro-500)}
+.legal__data{color:#A99E85;margin:0 0 1em;font-size:.95rem}
+.legal ul{padding-left:1.2em}.legal li{margin:.5em 0}
+.legal a{color:var(--ouro-400);text-decoration:underline;text-underline-offset:3px}
+.legal__voltar{margin:0;font-size:.95rem}
