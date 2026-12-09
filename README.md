@@ -46,7 +46,7 @@ Também ao publicar: ajustar `canonical`, `og:url` e `og:image` em `index.html` 
 - Nome e endereço oficiais do local (Portal das Águas / Instituto das Águas).
 - Política de cancelamento / Termo de Matrícula.
 - Texto de segurança da imersão nas águas (não existe texto aprovado; nada foi inventado).
-- Grafia: o briefing traz "Mulher Búfalo Branco"; a página usa "Mulher Búfalo Branca" (forma da tradição Lakota). Confirmar.
+- Grafia confirmada pelo cliente: "Mulher Búfalo Branco" (aplicada). "Mestre Pena Branca" é outra figura e permanece como está.
 
 
 ## Rastreamento, privacidade e segurança (dez/2026)
