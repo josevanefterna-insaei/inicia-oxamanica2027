@@ -7,7 +7,7 @@ A página é feita de arquivos simples (HTML, CSS e JavaScript), sem programa de
 | O que mudar | Arquivo | Observação |
 |---|---|---|
 | **Textos** da página | `index.html` | Procure o trecho pelo texto atual (Ctrl+F). Altere só o que está entre `>` e `<`. |
-| **Links dos 3 botões de inscrição** e do WhatsApp | `js/config.js` | Bloco `links` e `whatsappNumero`. O Pix parcelado aguarda o endereço da página do termo de compromisso; até lá abre o WhatsApp. |
+| **Links dos 3 botões de inscrição** e do WhatsApp | `js/config.js` | Bloco `links` e `whatsappNumero`. O Pix parcelado leva à página do Termo de Compromisso. |
 | **Mensagem pronta do WhatsApp** | `js/config.js` | `mensagemGeral`. |
 | **IDs de rastreamento** (Pixel, GA4, GTM) | `js/config.js` | Bloco `rastreamento`. |
 | **Cores, fontes, espaçamentos** | `css/tokens.css` | Mudar aqui muda a página toda. |

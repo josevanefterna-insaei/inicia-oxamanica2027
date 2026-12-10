@@ -8,14 +8,12 @@ window.PORTAL_CONFIG = {
   links: {
     pixAvista: 'https://mpago.la/1Aike6B',   // Pix à vista — Mercado Pago
     cartao: 'https://mpago.li/2uoRdzh',      // Cartão de crédito — Mercado Pago
-    // Pix parcelado: o botão deve levar à PÁGINA DO TERMO DE COMPROMISSO (endereço a ser fornecido pela Ayala),
-    // nunca direto ao pagamento. Enquanto estiver vazio, o botão abre o WhatsApp com a mensagem
-    // "mensagemPixParcelado" (abaixo). Quando o endereço chegar, preencher aqui.
-    pixParcelado: ''
+    // Pix parcelado: página do Termo de Compromisso (a pessoa lê e aceita o termo; de lá segue para o pagamento).
+    pixParcelado: 'https://muse.ai/s/iniciacao-xamanica-2027-termo-6de5f397-hxt7lsxfxvrx0yxt/h5xIkUZcf2b5zz2OKdMpjsmkvRSDhzl-_TKz0pVm2fQ'
   },
   // Links que recebem utm_*, fbclid, gclid (e, após o aceite de cookies, fbp/fbc/eid).
-  // Os links de pagamento do Mercado Pago ficam de fora de propósito: não usam esses dados.
-  repassarParametros: ['pixParcelado'],
+  // Vazio de propósito: Mercado Pago e a página do termo (muse.ai) não usam esses dados.
+  repassarParametros: [],
 
 
   // WhatsApp Business oficial das Terras de Anahí, só dígitos com DDI: ex. '5531900000000'
