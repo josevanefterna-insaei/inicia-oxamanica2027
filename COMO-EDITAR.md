@@ -7,7 +7,7 @@ A página é feita de arquivos simples (HTML, CSS e JavaScript), sem programa de
 | O que mudar | Arquivo | Observação |
 |---|---|---|
 | **Textos** da página | `index.html` | Procure o trecho pelo texto atual (Ctrl+F). Altere só o que está entre `>` e `<`. |
-| **Links dos 3 botões de inscrição** e do WhatsApp | `js/config.js` | Bloco `links` e `whatsappNumero`. |
+| **Links dos 3 botões de inscrição** e do WhatsApp | `js/config.js` | Bloco `links` e `whatsappNumero`. O Pix parcelado aguarda o endereço da página do termo de compromisso; até lá abre o WhatsApp. |
 | **Mensagem pronta do WhatsApp** | `js/config.js` | `mensagemGeral`. |
 | **IDs de rastreamento** (Pixel, GA4, GTM) | `js/config.js` | Bloco `rastreamento`. |
 | **Cores, fontes, espaçamentos** | `css/tokens.css` | Mudar aqui muda a página toda. |
@@ -18,7 +18,7 @@ A página é feita de arquivos simples (HTML, CSS e JavaScript), sem programa de
 
 1. **Não mexa em links nem condições comerciais sem avisar** quem cuida da inscrição: os três botões (Pix à vista, Pix parcelado, Cartão) precisam continuar com endereços independentes.
 2. **Botão clicado não é venda.** O rastreamento da página registra *clique/intenção*. A venda só deve ser contada quando o pagamento for confirmado (no sistema de pagamento).
-3. **Não apague** `?modalidade=...` dos links; é ele que informa à página de inscrição qual forma de pagamento foi escolhida. As UTMs de campanha são acrescentadas automaticamente.
+3. Use **somente** os links de pagamento oficiais da estrutura vigente (Mercado Pago para Pix à vista e cartão; página do termo de compromisso para o Pix parcelado). Nunca reutilize links antigos.
 4. Depois de editar, sempre confira a página no **celular**.
 
 ## Passo a passo para editar um texto (sem instalar nada)

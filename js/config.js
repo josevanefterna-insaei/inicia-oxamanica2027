@@ -3,11 +3,20 @@
    Nenhuma URL é inventada: enquanto estiver vazio, o botão fica "pendente".
    ========================================================================== */
 window.PORTAL_CONFIG = {
+  // Links definitivos informados pela Ayala em 10/12/2026 (estrutura de pagamento fechada).
+  // Não usar a página de inscrição antiga nem links de pagamento antigos.
   links: {
-    pixAvista: 'https://6b1885d1b33e6f4c49387a48--iniciacao-xamanica-2027-inscricao.netlify.app/?modalidade=pix-a-vista',        // inscrição Pix à vista (R$ 3.325,00)
-    pixParcelado: 'https://6b1885d1b33e6f4c49387a48--iniciacao-xamanica-2027-inscricao.netlify.app/?modalidade=pix-parcelado',  // inscrição Pix parcelado
-    cartao: 'https://6b1885d1b33e6f4c49387a48--iniciacao-xamanica-2027-inscricao.netlify.app/?modalidade=cartao'                // inscrição cartão
+    pixAvista: 'https://mpago.la/1Aike6B',   // Pix à vista — Mercado Pago
+    cartao: 'https://mpago.li/2uoRdzh',      // Cartão de crédito — Mercado Pago
+    // Pix parcelado: o botão deve levar à PÁGINA DO TERMO DE COMPROMISSO (endereço a ser fornecido pela Ayala),
+    // nunca direto ao pagamento. Enquanto estiver vazio, o botão abre o WhatsApp com a mensagem
+    // "mensagemPixParcelado" (abaixo). Quando o endereço chegar, preencher aqui.
+    pixParcelado: ''
   },
+  // Links que recebem utm_*, fbclid, gclid (e, após o aceite de cookies, fbp/fbc/eid).
+  // Os links de pagamento do Mercado Pago ficam de fora de propósito: não usam esses dados.
+  repassarParametros: ['pixParcelado'],
+
 
   // WhatsApp Business oficial das Terras de Anahí, só dígitos com DDI: ex. '5531900000000'
   whatsappNumero: '553171252848',

@@ -60,7 +60,8 @@
   }
   var destinos = {
     pixAvista: CFG.links && CFG.links.pixAvista,
-    pixParcelado: CFG.links && CFG.links.pixParcelado,
+    // Pix parcelado: página do termo de compromisso; enquanto não houver, abre o WhatsApp (ver config.js)
+    pixParcelado: (CFG.links && CFG.links.pixParcelado) || wa(CFG.mensagemPixParcelado || ''),
     cartao: CFG.links && CFG.links.cartao,
     whatsappPixParcelado: wa(CFG.mensagemPixParcelado || ''),
     whatsappGeral: wa(CFG.mensagemGeral || '')
@@ -69,7 +70,8 @@
     var url = destinos[el.getAttribute('data-link')];
     var nomeEvento = el.getAttribute('data-evento');
     if (url) {
-      var repassar = el.getAttribute('data-link').indexOf('whatsapp') !== 0; // UTMs só vão aos links de inscrição
+      var nomeLink = el.getAttribute('data-link');
+      var repassar = (CFG.repassarParametros || []).indexOf(nomeLink) > -1 && url.indexOf('https://wa.me/') !== 0; // só aos links listados em config.js
       el.href = repassar ? comParametros(url) : url; el.target = '_blank'; el.rel = 'noopener noreferrer';
       el.addEventListener('click', function () {
         if (repassar) el.href = comParametros(url); // reforço: garante os parâmetros no momento do clique
